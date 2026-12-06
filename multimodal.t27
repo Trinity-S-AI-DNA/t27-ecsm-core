@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+// multimodal.t27 — ECSM Multimodal Domain Specification
+//
+// ECSM applied to multimodal domain: state transitions, concatenation, cross-domain
+// conformance per t27c runner evaluation. SSOT: ecsm_parsing_rules.t27 CASES.
+
+module multimodal;
+
+// === Multimodal Domain Conformance ===
+
+/// Multimodal state transition check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// multimodal.t27 CASES for official decision.
+fn multimodal_transition(from_state: &str, to_state: &str, transition_type: &str) -> bool {
+    from_state != "" && to_state != "" && transition_type != ""
+}
+
+/// Multimodal concatenation check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// multimodal.t27 CASES for official decision.
+fn multimodal_concat(inputs: u8, outputs: u8) -> bool {
+    inputs > 0 && outputs > 0 && inputs <= 8 && outputs <= 8
+}
+
+// === Multimodal CASES Documentation ===
+
+/// CASE: multimodal_transition — multimodal state transition — VALID
+///   Parameters: from_state, to_state, transition_type all non-empty
+///   Decision: delegate to t27c runner — evaluate multimodal.t27 CASES, emit DECISION
+
+/// CASE: multimodal_concat — multimodal concatenation — VALID
+///   Parameters: inputs > 0, outputs > 0, within valid range
+///   Decision: delegate to t27c runner — evaluate multimodal.t27 CASES, emit DECISION
+
+// === Multimodal Spec Termination ===
+
+spec_termination multimodal_conformance {
+    all_conformance_verdicts_from_t27c_runner: true,
+    hand_written_fallbacks_allowed: true,
+    fallback_note: "multimodal.t27 hand-written checks — conformance verdicts from t27c",
+    domain: "MULTIMODAL",
+    spec_version: "1.0",
+}

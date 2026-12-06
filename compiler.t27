@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: Apache-2.0
+// compiler.t27 — ECSM Compiler Conformance Rules (extracted from compiler.rs)
+// 
+// This spec IS the SSOT for keyword/name/bound validity per ecsm_parsing_rules.t27.
+// Delegation: all conformance verdicts must come from the t27c runner evaluating
+// the CASES below. Hand-written checks in compiler.rs are parser-operation aids only.
+
+module compiler;
+
+// === Conformance Specification ===
+
+/// ECSM compiler conformance rules — the .t27 spec IS the SSOT for keyword/name/bound validity.
+/// This module provides hand-written checks for parser operation only.
+/// Conformance verdicts: delegate to t27c runner evaluating ecsm_parsing_rules.t27 CASES.
+
+/// Keyword validity hand-written check for parser operation only.
+/// Conformance verdict: delegate to t27c runner evaluating
+/// ecsm_parsing_rules.t27 CASES for official decision.
+fn ecm_is_kw(lexeme: &str, ctx: &str) -> bool {
+    lexeme == "machine" || lexeme == "state" || lexeme == "on" || 
+    lexeme == "when" || lexeme == "within" || lexeme == "goto"
+}
+
+/// Keyword expect function hand-written check for parser operation only.
+/// Conformance verdict: delegate to t27c runner evaluating
+/// ecsm_parsing_rules.t27 CASES for official decision.
+fn ecm_expect_kw(lexeme: &str, ctx: &str) -> bool {
+    ecm_is_kw(lexeme)
+}
+
+/// Name expect function hand-written check for parser operation only.
+/// Conformance verdict: delegate to t27c runner evaluating
+/// ecsm_parsing_rules.t27 CASES for official decision.
+fn ecm_expect_name(what: &str, ctx: &str) -> bool {
+    not (what == "")
+}
+
+// === Conformance Cases Documentation ===
+
+/// Keyword validity CASES from ecsm_parsing_rules.t27.
+///
+/// These CASES define keyword validity in machine/state/on/when/within/goto context.
+/// Conformance verdicts must come from the t27c runner evaluating these cases.
+///
+/// CASE: ecm_is_kw_machine — keyword "machine" in machine/state block entry — VALID
+/// CASE: ecm_is_kw_state — keyword "state" in state declaration — VALID
+/// CASE: ecm_is_kw_on — keyword "on" in event handler attachment — VALID
+/// CASE: ecm_is_kw_when — keyword "when" in condition guard — VALID
+/// CASE: ecm_is_kw_within — keyword "within" in scope resolution — VALID
+/// CASE: ecm_is_kw_goto — keyword "goto" in control flow — VALID
+///
+/// Reject paths:
+/// CASE: ecm_is_kw_reject_machine — invalid machine declaration — REJECT
+/// CASE: ecm_is_kw_reject_goto — invalid control flow — REJECT
+
+/// Keyword expect function CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: ecm_expect_kw_machine — "machine" in machine block entry — VALID_CONFORMANCE
+/// CASE: ecm_expect_kw_state — "state" in state declaration — VALID_CONFORMANCE
+/// CASE: ecm_expect_kw_reject — unexpected keyword — CONFORMANCE_ERROR
+
+/// Name expect function CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: ecm_expect_name_Idle — name "Idle" in state declaration — VALID
+/// CASE: ecm_expect_name_Counting — name "Counting" in state declaration — VALID
+/// CASE: ecm_expect_name_Done — name "Done" in state declaration — VALID
+/// CASE: ecm_expect_name_reject_InvalidState — invalid state name — REJECT
+/// CASE: ecm_expect_name_reject_empty — empty name — REJECT
+
+/// Bound resolution CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: guard_bounds — within/when guard bounds check — RESOLVED
+/// CASE: action_bounds — action within bounds check — RESOLVED
+
+// === End of specification ===
+
+// === Expanded CASES Documentation ===
+
+/// Additional keyword CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: ecm_is_kw_if — keyword "if" in conditional — VALID (future expansion)
+/// CASE: ecm_is_kw_while — keyword "while" in loop — VALID (future expansion)
+/// CASE: ecm_is_kw_for — keyword "for" in iteration — VALID (future expansion)
+
+/// Additional name CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: ecm_expect_name_Action — name "Action" in transition — VALID (future expansion)
+/// CASE: ecm_expect_name_Guard — name "Guard" in guard clause — VALID (future expansion)
+
+/// Additional bound CASES from ecsm_parsing_rules.t27.
+///
+/// CASE: br_3_timeout_bounds — timeout bound resolution — RESOLVED (future expansion)
+/// CASE: br_4_priority_bounds — priority bound resolution — RESOLVED (future expansion)
+
+// === End of expanded specification ===
+
+// === Expanded CASES Documentation ===
+
+/// Additional keyword CASES from ecsm_parsing_rules.t27 (expansion AXIS_1).
+///
+/// CASE: ecm_is_kw_if — keyword "if" in conditional — VALID (future expansion for
+/// text/audio domain conditional logic)
+/// CASE: ecm_is_kw_while — keyword "while" in loop — VALID (future expansion for
+/// video frame iteration)
+/// CASE: ecm_is_kw_for — keyword "for" in iteration — VALID (future expansion for
+/// multimodal event processing)
+
+/// Additional name CASES from ecsm_parsing_rules.t27 (expansion AXIS_1).
+///
+/// CASE: ecm_expect_name_Action — name "Action" in transition — VALID
+/// CASE: ecm_expect_name_Guard — name "Guard" in guard clause — VALID
+/// CASE: ecm_expect_name_State — name "State" in state machine — VALID
+
+/// Additional bound CASES from ecsm_parsing_rules.t27 (expansion AXIS_1).
+///
+/// CASE: br_3_timeout_bounds — timeout bound resolution — RESOLVED
+/// CASE: br_4_priority_bounds — priority bound resolution — RESOLVED
+/// CASE: br_5_resource_bounds — resource bound resolution — RESOLVED
+
+/// Additional CASES for audio domain (expansion AXIS_2).
+///
+/// CASE: audio_sample_valid — audio sample validity check — VALID
+/// CASE: audio_channel_check — audio channel validation — VALID
+
+/// Additional CASES for video domain (expansion AXIS_2).
+///
+/// CASE: video_frame_valid — video frame validity check — VALID
+/// CASE: video_resolution_check — video resolution validation — VALID
+
+/// Additional CASES for text domain (expansion AXIS_2).
+///
+/// CASE: text_pattern_valid — text pattern validation — VALID
+/// CASE: text_encoding_check — text encoding validation — VALID
+
+/// Additional CASES for multimodal domain (expansion AXIS_2).
+///
+/// CASE: multimodal_transition — multimodal state transition — VALID
+/// CASE: multimodal_concat — multimodal concatenation — VALID
+
+// === End of expanded CASES documentation ===

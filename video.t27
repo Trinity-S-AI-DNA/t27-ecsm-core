@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+// video.t27 — ECSM Video Domain Specification
+//
+// ECSM applied to video domain: frame validity, resolution checks, video pipeline
+// conformance per t27c runner evaluation. SSOT: ecsm_parsing_rules.t27 CASES.
+
+module video;
+
+// === Video Domain Conformance ===
+
+/// Video frame validity check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// video.t27 CASES for official decision.
+fn video_frame_valid(width: u16, height: u16, format: &str) -> bool {
+    width > 0 && height > 0 && format != ""
+}
+
+/// Video resolution check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// video.t27 CASES for official decision.
+fn video_resolution_check(width: u16, height: u16, max_width: u16, max_height: u16) -> bool {
+    width <= max_width && height <= max_height && width > 0 && height > 0
+}
+
+// === Video CASES Documentation ===
+
+/// CASE: video_frame_valid — video frame validity check — VALID
+///   Parameters: width > 0, height > 0, format non-empty
+///   Decision: delegate to t27c runner — evaluate video.t27 CASES, emit DECISION
+
+/// CASE: video_resolution_check — video resolution validation — VALID
+///   Parameters: width <= max_width, height <= max_height
+///   Decision: delegate to t27c runner — evaluate video.t27 CASES, emit DECISION
+
+// === Video Spec Termination ===
+
+spec_termination video_conformance {
+    all_conformance_verdicts_from_t27c_runner: true,
+    hand_written_fallbacks_allowed: true,
+    fallback_note: "video.t27 hand-written checks — conformance verdicts from t27c",
+    domain: "VIDEO",
+    spec_version: "1.0",
+}

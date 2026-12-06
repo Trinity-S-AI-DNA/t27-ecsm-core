@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+// audio.t27 — ECSM Audio Domain Specification
+//
+// ECSM applied to audio domain: sample validity, channel checks, audio pipeline
+// conformance per t27c runner evaluation. SSOT: ecsm_parsing_rules.t27 CASES.
+
+module audio;
+
+// === Audio Domain Conformance ===
+
+/// Audio sample validity check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// audio.t27 CASES for official decision.
+fn audio_sample_valid(sample_rate: u32, bits_per_sample: u8) -> bool {
+    sample_rate > 0 && bits_per_sample > 0 && bits_per_sample <= 32
+}
+
+/// Audio channel check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// audio.t27 CASES for official decision.
+fn audio_channel_check(channels: u8, channel_layout: &str) -> bool {
+    channels > 0 && channels <= 8 && channel_layout != ""
+}
+
+// === Audio CASES Documentation ===
+
+/// CASE: audio_sample_valid — audio sample validity check — VALID
+///   Parameters: sample_rate > 0, bits_per_sample in valid range
+///   Decision: delegate to t27c runner — evaluate audio.t27 CASES, emit DECISION
+
+/// CASE: audio_channel_check — audio channel validation — VALID
+///   Parameters: channels in valid range, channel_layout non-empty
+///   Decision: delegate to t27c runner — evaluate audio.t27 CASES, emit DECISION
+
+// === Audio Spec Termination ===
+
+spec_termination audio_conformance {
+    all_conformance_verdicts_from_t27c_runner: true,
+    hand_written_fallbacks_allowed: true,
+    fallback_note: "audio.t27 hand-written checks — conformance verdicts from t27c",
+    domain: "AUDIO",
+    spec_version: "1.0",
+}

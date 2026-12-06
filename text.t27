@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: Apache-2.0
+// text.t27 — ECSM Text Domain Specification
+//
+// ECSM applied to text domain: pattern validity, encoding checks, text pipeline
+// conformance per t27c runner evaluation. SSOT: ecsm_parsing_rules.t27 CASES.
+
+module text;
+
+// === Text Domain Conformance ===
+
+/// Text pattern validity check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// text.t27 CASES for official decision.
+fn text_pattern_valid(pattern: &str, min_length: u8, max_length: u8) -> bool {
+    let len = pattern.len();
+    len >= min_length as usize && len <= max_length as usize && min_length > 0
+}
+
+/// Text encoding check (per ecsm_parsing_rules.t27 CASES).
+/// Conformance verdict: delegate to t27c runner evaluating
+/// text.t27 CASES for official decision.
+fn text_encoding_check(encoding: &str) -> bool {
+    encoding == "UTF-8" || encoding == "ASCII" || encoding == "UTF-16"
+}
+
+// === Text CASES Documentation ===
+
+/// CASE: text_pattern_valid — text pattern validation — VALID
+///   Parameters: pattern length in [min_length, max_length] range
+///   Decision: delegate to t27c runner — evaluate text.t27 CASES, emit DECISION
+
+/// CASE: text_encoding_check — text encoding validation — VALID
+///   Parameters: encoding is one of UTF-8, ASCII, UTF-16
+///   Decision: delegate to t27c runner — evaluate text.t27 CASES, emit DECISION
+
+// === Text Spec Termination ===
+
+spec_termination text_conformance {
+    all_conformance_verdicts_from_t27c_runner: true,
+    hand_written_fallbacks_allowed: true,
+    fallback_note: "text.t27 hand-written checks — conformance verdicts from t27c",
+    domain: "TEXT",
+    spec_version: "1.0",
+}
