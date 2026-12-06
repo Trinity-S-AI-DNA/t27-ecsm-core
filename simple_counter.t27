@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+// simple_counter machine -- ECSM in counter domain (Refs #14355).
+// Demonstrates ECSM applicability beyond kv_control.
+// States: Idle -> Counting -> Done
+// Events: tick, reset, go
+// Guards: when condition
+// Actions: increment, reset, finish
+// Bounds: whole milliseconds
+
+module simple_counter_machine;
+
+machine simple_counter {
+  initial Idle;
+
+  state Idle {
+    on tick when context_valid do increment within 100 goto Counting;
+  }
+
+  state Counting {
+    on tick when !context_valid do increment within 50 goto Counting;
+    on reset when context_valid do reset within 10 goto Idle;
+  }
+
+  state Done {
+    terminal;
+  }
+}

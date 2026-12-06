@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// business_logic machine -- ECSM for business workflow state machine.
+// States: Pending -> Processing -> Completed -> Cancelled
+// Events: start, step, complete, cancel
+// Guards: when condition
+// Actions: begin, advance, finish, cancel
+// Bounds: whole milliseconds
+
+module business_logic_machine;
+
+machine business_logic {
+  initial Pending;
+
+  state Pending {
+    on start when context_valid do begin within 1000 goto Processing;
+  }
+
+  state Processing {
+    on step when !context_valid do advance within 200 goto Processing;
+    on complete when context_valid do finish within 100 goto Completed;
+    on cancel when context_valid do cancel within 50 goto Pending;
+  }
+
+  state Completed {
+    terminal;
+  }
+
+  state Cancelled {
+    terminal;
+  }
+}

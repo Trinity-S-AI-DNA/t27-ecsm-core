@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// media_processor machine -- ECSM for STT/OCR media processing pipeline.
+// States: Idle -> Processing -> Finalized -> Error
+// Events: sample, frame, result, error
+// Guards: when condition
+// Actions: process, finalize, reject
+// Bounds: whole milliseconds
+
+module media_processor_machine;
+
+machine media_processor {
+  initial Idle;
+
+  state Idle {
+    on sample when context_valid do process within 500 goto Processing;
+  }
+
+  state Processing {
+    on frame when !context_valid do process within 200 goto Processing;
+    on result when context_valid do finalize within 100 goto Finalized;
+    on error when context_valid do reject within 50 goto Idle;
+  }
+
+  state Finalized {
+    terminal;
+  }
+
+  state Error {
+    terminal;
+  }
+}

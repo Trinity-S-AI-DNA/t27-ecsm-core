@@ -1,0 +1,2 @@
+BITEXACT OK: all 11 vectors pass
+tb_kv_control.v:49: $finish called at 11000 (1ps)
