@@ -68,7 +68,7 @@
 
 ```
 .t27 spec → t27c gen-verilog → Icarus simulation → Yosys synthesis → evidence chain
-  │                                                                                 
+  │                                                                                
   └── TRACE.jsonl + RESULT.json + SHA256SUMS → live == seal verification (E7)
 ```
 
