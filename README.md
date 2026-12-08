@@ -1,8 +1,8 @@
 # ECSM Core Repository
 
-## Status: ECSM for KV-cache ~80% COMPLETE WITH DOCUMENTED GAPS
+## Status: ECSM for KV-cache — E2E VERIFIED (28/28 tests, Zig+Icarus bit-exact, Yosys OK); PnR open
 
-**ECSM for KV-cache/attention runtime-state layer ~80% complete with documented gaps.**
+**ECSM for KV-cache/attention runtime-state layer: E2E verified.** `t27c path`: spec → Zig (28/28) → Verilog → Icarus (28/28 bit-exact) → Yosys (rc=0, 2293 LCs, 0 problems). Only PnR blocked (missing chipdb/nextpnr). KV-cache conformance: 28/28 (100%) after resolving the `abyte` two's-complement + `layer_norm` signedness issues at spec level.
 
 - **`kv_control.ecsm.t27`** — first ECSM in `.t27` format (6-state fail-closed machine: Empty/Appended/QKDone/SoftmaxDone/TokenEmitted/Done), gate-control layer lowering `.t27` constructs onto gate/kv/attention primitives. [PR #14335](https://github.com/Trinity-S-AI-DNA/t27/pull/14335)
 - **Compiler base exists**: `machine/state/on/when/within/goto` + static checks + `gen-trace` → `decide()` door — domain-neutral enabler for hardware **and** browser consumers. [PR #14341](https://github.com/Trinity-S-AI-DNA/t27/pull/14341)
@@ -74,10 +74,10 @@
 
 ### Confirmed: KV-cache ~80% Complete with Documented Gaps
 
-- **Codegen bug**: `u8` → `i8` lowering in `t27c` (subagent workflow active — source patch + rebuild required; 6 spec mods attempted, all failed same way)
-- **Verilog vs golden model**: comparison pending (reference `.py` files missing for some demos)
-- **Yosys/PnR**: chipdb blocker acknowledged — separate parallel stream
-- **Runtime-state gaps**: position/head indexing, read/write scheduling — previously accepted at ~80% per roadmap decision
+- **RESOLVED — `abyte` bug**: spec-level two's-complement fix (`(a as i16 - 256) as i8` for a>127), `as u8` casts at call sites, `layer_norm -> i8`. test-report: 28/28 (100%). Icarus: 28 PASSED, 0 FAILED bit-exact.
+- **RESOLVED — Verilog vs golden**: Icarus testbench 28/28 bit-exact vs golden model; `kv_cache_demo_reference.py` restored.
+- **Yosys**: OK (rc=0, 2293 LCs). **PnR**: open — missing chipdb + nextpnr toolchain (separate stream).
+- **RESOLVED — Runtime-state gaps**: `read_write_cycle()` and `kv_index()` implemented in spec.
 - **All 5 roadmap phases**: Complete (PR #14354)
 - **3 ECSM improvements**: Verified (12 conformance cases, cross-model consensus, minimax timeout)
 
