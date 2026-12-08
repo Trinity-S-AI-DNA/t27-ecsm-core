@@ -1,13 +1,13 @@
 # ECSM Core Repository
 
-## Status: ECSM for KV-cache Solved
+## Status: ECSM for KV-cache ~80% COMPLETE WITH DOCUMENTED GAPS
 
-**ECSM for KV-cache/attention runtime-state layer is SOLVED** (as of PR #14354 merge commit `6701a5c46`). 
+**ECSM for KV-cache/attention runtime-state layer ~80% complete with documented gaps.**
 
-- **`kv_control.ecsm.t27`** — first ECSM in `.t27` format (6-state fail-closed machine: Empty/Appended/QKDone/SoftmaxDone/TokenEmitted/Done)
-- **Compiler base exists**: `machine/state/on/when/within/goto` + static checks + `gen-trace` → `decide()` door — domain-neutral enabler for hardware **and** browser consumers
-- **S2+M1 evidence chain**: S2 interpreter, M1 chimera port E1–E8, debts, gate registry 119 — in master chain
-- **Pipeline is real**: specs → `t27c gen-verilog` → Icarus → Yosys → evidence — state machines are the superstructure
+- **`kv_control.ecsm.t27`** — first ECSM in `.t27` format (6-state fail-closed machine: Empty/Appended/QKDone/SoftmaxDone/TokenEmitted/Done), gate-control layer lowering `.t27` constructs onto gate/kv/attention primitives. [PR #14335](https://github.com/Trinity-S-AI-DNA/t27/pull/14335)
+- **Compiler base exists**: `machine/state/on/when/within/goto` + static checks + `gen-trace` → `decide()` door — domain-neutral enabler for hardware **and** browser consumers. [PR #14341](https://github.com/Trinity-S-AI-DNA/t27/pull/14341)
+- **S2+M1 evidence chain**: S2 interpreter, M1 chimera port E1–E8, debts, gate registry 119 — in master chain. [PR #14341](https://github.com/Trinity-S-AI-DNA/t27/pull/14341)
+- **Pipeline is real**: specs → `t27c gen-verilog` → Icarus → Yosys → evidence — state machines are the superstructure.
 
 ### First ECSM: `kv_control.ecsm.t27`
 
@@ -59,7 +59,7 @@
 ### t27c — Compiler
 
 - Codegen from `.t27` to Verilog, Zig
-- `u8`/`i8` lowering bug under active fix (subagent workflow)
+- `u8`/`i8` lowering bug under active fix (subagent workflow) — `spec.zig:47:21: error: expected type 'u8', found 'i8'`; 6+ spec mods attempted, all failed same way; fix requires Rust source code modification of codegen pipeline
 - `t27c test-report` — exit 0 = pass, 1 = fail, 2 = BLOCKED
 - Pipeline: specs → `t27c gen-verilog` → Icarus → Yosys → evidence
 - [PR #14354](https://github.com/Trinity-S-AI-DNA/t27/pull/14354) merge `6701a5c46`: all 5 phases complete
@@ -68,7 +68,7 @@
 
 ```
 .t27 spec → t27c gen-verilog → Icarus simulation → Yosys synthesis → evidence chain
-  │                                                                                  
+  │                                                                                 
   └── TRACE.jsonl + RESULT.json + SHA256SUMS → live == seal verification (E7)
 ```
 
