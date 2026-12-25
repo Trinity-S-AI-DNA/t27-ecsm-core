@@ -9,6 +9,33 @@
 - **S2+M1 evidence chain**: S2 interpreter, M1 chimera port E1–E8, debts, gate registry 119 — in master chain. [PR #14341](https://github.com/Trinity-S-AI-DNA/t27/pull/14341)
 - **Pipeline is real**: specs → `t27c gen-verilog` → Icarus → Yosys → evidence — state machines are the superstructure.
 
+## AI Provider Configuration
+
+This repository supports Hermes agent integration with multiple AI providers. Configure your API keys via environment variables:
+
+### Required Keys (Minimum)
+- `GLM_API_KEY` — z.ai / GLM API key (primary)
+- `DEEPSEEK_API_KEY` — OpenAI-compatible DeepSeek API key
+- `OPENROUTER_API_KEY` — OpenRouter fallback key
+
+### Optional Keys (Added for Flexibility)
+- `ANTHROPIC_API_KEY` — Anthropic Claude API key
+- `NVIDIA_API_KEY` — NVIDIA NIM API key
+- `REPLICATE_API_TOKEN` — Replicate fallback token
+
+### Setup
+1. Copy `.env.template` to `.env`: `cp .env.template .env`
+2. Fill in your API keys (do NOT commit `.env` with real keys)
+3. Restart services that use AI communication
+
+### Provider Order (Fallback Chain)
+1. z.ai (GLM_API_KEY)
+2. DeepSeek (DEEPSEEK_API_KEY)
+3. OpenRouter (OPENROUTER_API_KEY)
+4. Replicate (REPLICATE_API_TOKEN)
+
+See [Hermes providers documentation](https://hermes-agent.nousresearch.com/docs/integrations/providers) for details.
+
 ### First ECSM: `kv_control.ecsm.t27`
 
 - 6-state fail-closed machine
