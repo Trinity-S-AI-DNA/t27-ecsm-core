@@ -83,3 +83,9 @@
 
 ---
 *ECSM (Entity-Component-State Machine) is a universal enabler that provides one machine/state grammar working across all domains: hardware, browser, media, business logic, and IGLA model responses.*
+
+## Used by `t27-apps-factory`
+
+The fail-closed M5 door law (`ecsm_door.t27` `decide_m5`: `measured_ms > 0` and `<= bound_ms`) is mirrored as the build-lifecycle gate of [`Trinity-S-AI-DNA/t27-apps-factory`](https://github.com/Trinity-S-AI-DNA/t27-apps-factory) (`specs/factory_core.t27`: `ST_SPEC -> ST_CHECKED -> ST_BUILT -> ST_ACCEPTED -> ST_MUTANTS_OK -> ST_SHIPPED`, fail-closed to `ST_REJECTED`).
+
+Related repos: [`t27`](https://github.com/Trinity-S-AI-DNA/t27) · [`t27-agents-harness`](https://github.com/Trinity-S-AI-DNA/t27-agents-harness) · [`t27-ui-kit`](https://github.com/Trinity-S-AI-DNA/t27-ui-kit) · [`t27-particle-emitter`](https://github.com/Trinity-S-AI-DNA/t27-particle-emitter) · [`t27os-ladder`](https://github.com/Trinity-S-AI-DNA/t27os-ladder)
